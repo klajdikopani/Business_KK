@@ -1,0 +1,18 @@
+/* Enter your custom styles here */
+.sapUiVBox .sapMText {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* Color variations for different cards */
+[data-color="#0854a0"] {
+    color: #0854a0 !important;
+}
+
+[data-color="#2b7c2b"] {
+    color: #2b7c2b !important;
+}
+
+[data-color="#d14343"] {
+    color: #d14343 !important;
+}

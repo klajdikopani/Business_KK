@@ -1,0 +1,122 @@
+<mvc:View
+    controllerName="zbusiness2kk.controller.BusinessDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    displayBlock="true">
+    
+    <Page
+        id="businessDetailPage"
+        title="{Name}"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="sapUiResponsiveContentPadding">
+        
+        <headerContent>
+          <Button id="_IDGenButton20" text="Edit" icon="sap-icon://edit" press="onEdit"/>
+
+
+            <Button id="_IDGenButton6"
+                icon="sap-icon://money-bills"
+                text="View Finance"
+                press="onNavigateToFinance"/>
+            <Button id="_IDGenButton7"
+                icon="sap-icon://factory"
+                text="View Warehouses"
+                press="onNavigateToWarehouse"/>
+        </headerContent>
+        
+        <content>
+            <ObjectHeader
+                id="businessHeader"
+                title="{Name}"
+                number="{BusinessID}"
+                numberUnit="ID">
+                <attributes>
+                    <ObjectAttribute id="_IDGenObjectAttribute" title="Brand Code" text="{BrandCode}"/>
+                    <ObjectAttribute id="_IDGenObjectAttribute1" title="Business Type" text="{BusinessType}"/>
+                    <ObjectAttribute id="_IDGenObjectAttribute2" title="Segment" text="{Segment}"/>
+                </attributes>
+                <statuses>
+                    <ObjectStatus id="_IDGenObjectStatus1"
+                        text="{
+                            path: 'IsActive',
+                            formatter: '.formatter.formatActiveStatus'
+                        }"
+                        state="{
+                            path: 'IsActive',
+                            formatter: '.formatter.formatActiveState'
+                        }"/>
+                </statuses>
+            </ObjectHeader>
+            
+            <f:SimpleForm
+                id="businessForm"
+                editable="false"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="12"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="2"
+                columnsL="2"
+                columnsM="1"
+                singleContainerFullSize="false"
+                class="sapUiResponsiveMargin">
+                <f:content>
+                    <core:Title id="_IDGenTitle" text="General Information"/>
+                    <Label id="_IDGenLabel2" text="Business ID"/>
+                    <Text id="_IDGenText18" text="{BusinessID}"/>
+                    
+                    <Label id="_IDGenLabel3" text="Name"/>
+                    <Text id="_IDGenText19" text="{Name}"/>
+                    
+                    <Label id="_IDGenLabel4" text="Brand Code"/>
+                    <Text id="_IDGenText20" text="{BrandCode}"/>
+                    
+                    <Label id="_IDGenLabel5" text="Business Type"/>
+                    <Text id="_IDGenText21" text="{BusinessType}"/>
+                    
+                    <Label id="_IDGenLabel6" text="Segment"/>
+                    <Text id="_IDGenText22" text="{Segment}"/>
+                    
+                    <Label id="_IDGenLabel7" text="Default Currency"/>
+                    <Text id="_IDGenText23" text="{DefaultCurrency}"/>
+                    
+                    <core:Title id="_IDGenTitle1" text="Location"/>
+                    <Label id="_IDGenLabel8" text="Headquarters City"/>
+                    <Text id="_IDGenText24" text="{HeadquartersCity}"/>
+                    
+                    <Label id="_IDGenLabel9" text="Country"/>
+                    <Text id="_IDGenText25" text="{HeadquartersCountry}"/>
+                    
+                    <core:Title id="_IDGenTitle2" text="Company Details"/>
+                    <Label id="_IDGenLabel10" text="Founded Year"/>
+                    <Text id="_IDGenText26" text="{FoundedYear}"/>
+                    
+                    <Label id="_IDGenLabel11" text="Employee Count"/>
+                    <Text id="_IDGenText27" text="{
+                        path: 'EmployeeCount',
+                        formatter: '.formatter.formatEmployeeCount'
+                    }"/>
+                    
+                    <Label id="_IDGenLabel12" text="Website"/>
+                    <Link id="_IDGenLink" text="{WebsiteUrl}" href="{WebsiteUrl}" target="_blank"/>
+                    
+                    <Label id="_IDGenLabel13" text="Active Status"/>
+                    <Switch id="_IDGenSwitch" state="{IsActive}" enabled="false"/>
+                    
+                    <core:Title id="_IDGenTitle4" text="Additional Information"/>
+                    <Label id="_IDGenLabel14" text="Notes"/>
+                    <Text id="_IDGenText28" text="{Notes}" maxLines="0"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

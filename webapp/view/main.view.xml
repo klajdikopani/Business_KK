@@ -1,0 +1,220 @@
+<mvc:View controllerName="zbusiness2kk.controller.main"
+        xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    displayBlock="true"
+    
+    >
+   <Page id="mainPage" title="Business Management" showNavButton="false" class="sapUiResponsiveContentPadding">
+        <headerContent>
+<Button id="createButton" 
+    icon="sap-icon://add" 
+    text="Create Business" 
+    type="Emphasized" 
+    press="onAddBusiness"/>          
+    <Button id="refreshButton" icon="sap-icon://refresh" press="onRefresh" tooltip="Refresh Data"/>
+        </headerContent>
+        
+        <subHeader>
+            <Toolbar id="_IDGenToolbar1">
+                <SearchField id="searchField" width="50%" search="onSearch" placeholder="Search by Name, Brand, or Type"/>
+                <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+                <Label id="_IDGenLabel" text="Filter by Status:"/>
+                <Select id="statusFilter" selectedKey="All" change="onFilterStatus">
+                    <items>
+                        <core:Item id="_IDGenItem" key="All" text="All"/>
+                        <core:Item id="_IDGenItem1" key="Active" text="Active Only"/>
+                        <core:Item id="_IDGenItem2" key="Inactive" text="Inactive Only"/>
+                    </items>
+                </Select>
+            </Toolbar>
+        </subHeader>
+        
+        <content>
+            <!-- Statistics Cards -->
+            <layout:HorizontalLayout id="_IDGenHorizontalLayout" class="sapUiSmallMarginBottom">
+                
+                <!-- Total Businesses Card -->
+                <layout:VerticalLayout id="_IDGenVerticalLayout" class="sapUiSmallMarginEnd">
+                    <f:Card id="_IDGenCard" class="sapUiSmallMargin" width="200px">
+                        <f:header>
+                            <card:Header id="_IDGenHeader1" title="Total Businesses" xmlns:card="sap.f.cards"/>
+                        </f:header>
+                        <f:content>
+                            <VBox id="_IDGenVBox" alignItems="Center" justifyContent="Center" height="80px">
+                                <Text id="_IDGenText" 
+                                    text="{view>/totalBusinesses}" 
+                                    class="sapUiLargeMarginTop sapUiTinyMarginBottom">
+                                    <customData>
+                                        <core:CustomData key="fontSize" value="2em"/>
+                                        <core:CustomData key="fontWeight" value="bold"/>
+                                        <core:CustomData key="color" value="#0854a0"/>
+                                    </customData>
+                                </Text>
+                            </VBox>
+                        </f:content>
+                    </f:Card>
+                </layout:VerticalLayout>
+                
+                <!-- Active Businesses Card -->
+                <layout:VerticalLayout id="_IDGenVerticalLayout1" class="sapUiSmallMarginEnd">
+                    <f:Card id="_IDGenCard1" class="sapUiSmallMargin" width="200px">
+                        <f:header>
+                            <card:Header id="_IDGenHeader2" title="Active Businesses" xmlns:card="sap.f.cards"/>
+                        </f:header>
+                        <f:content>
+                            <VBox id="_IDGenVBox1" alignItems="Center" justifyContent="Center" height="80px">
+                                <Text id="_IDGenText1" 
+                                    text="{view>/activeBusinesses}" 
+                                    class="sapUiLargeMarginTop sapUiTinyMarginBottom">
+                                    <customData>
+                                        <core:CustomData key="fontSize" value="2em"/>
+                                        <core:CustomData key="fontWeight" value="bold"/>
+                                        <core:CustomData key="color" value="#2b7c2b"/>
+                                    </customData>
+                                </Text>
+                            </VBox>
+                        </f:content>
+                    </f:Card>
+                </layout:VerticalLayout>
+                
+                <!-- Total Employees Card -->
+                <layout:VerticalLayout id="_IDGenVerticalLayout2">
+                    <f:Card id="_IDGenCard2" class="sapUiSmallMargin" width="200px">
+                        <f:header>
+                            <card:Header id="_IDGenHeader3" title="Total Employees" xmlns:card="sap.f.cards"/>
+                        </f:header>
+                        <f:content>
+                            <VBox id="_IDGenVBox2" alignItems="Center" justifyContent="Center" height="80px">
+                                <Text id="_IDGenText2" 
+                                    text="{view>/totalEmployees}" 
+                                    class="sapUiLargeMarginTop sapUiTinyMarginBottom">
+                                    <customData>
+                                        <core:CustomData key="fontSize" value="2em"/>
+                                        <core:CustomData key="fontWeight" value="bold"/>
+                                        <core:CustomData key="color" value="#d14343"/>
+                                    </customData>
+                                </Text>
+                            </VBox>
+                        </f:content>
+                    </f:Card>
+                </layout:VerticalLayout>
+                
+            </layout:HorizontalLayout>
+            
+            <!-- Business Table -->
+            <Table id="businessTable" 
+    inset="false" 
+    items="{
+        path: '/BusinessKK'
+    }"
+                mode="SingleSelectMaster" 
+                selectionChange="onSelectionChange" 
+                class="sapUiResponsiveMargin" 
+                width="auto">
+                
+                <headerToolbar>
+                    <OverflowToolbar id="_IDGenOverflowToolbar">
+                        <Title id="_IDGenTitle3" text="Business Overview" level="H2"/>
+                        <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+                        <Button id="_IDGenButton" icon="sap-icon://excel-attachment" text="Export" press="onExport"/>
+                        <Button id="_IDGenButton1" 
+                            icon="sap-icon://delete" 
+                            text="Delete" 
+                            type="Reject" 
+                            press="onDelete" 
+                            enabled="{= ${view>/selectedBusinessID} !== null }"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                
+                <columns>
+                    <Column id="_IDGenColumn" width="10em">
+                        <Text id="_IDGenText3" text="Business ID"/>
+                    </Column>
+                    <Column id="_IDGenColumn1" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="_IDGenText4" text="Name"/>
+                    </Column>
+                    <Column id="_IDGenColumn2" minScreenWidth="Tablet" demandPopin="true">
+                        <Text id="_IDGenText5" text="Brand Code"/>
+                    </Column>
+                    <Column id="_IDGenColumn3" minScreenWidth="Desktop" demandPopin="true">
+                        <Text id="_IDGenText6" text="Business Type"/>
+                    </Column>
+                    <Column id="_IDGenColumn4" minScreenWidth="Desktop" demandPopin="true">
+                        <Text id="_IDGenText7" text="Segment"/>
+                    </Column>
+                    <Column id="_IDGenColumn5" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+                        <Text id="_IDGenText8" text="Headquarters"/>
+                    </Column>
+                    <Column id="_IDGenColumn6" minScreenWidth="Desktop" demandPopin="true" hAlign="Right">
+                        <Text id="_IDGenText9" text="Employees"/>
+                    </Column>
+                    <Column id="_IDGenColumn7" width="8em" hAlign="Center">
+                        <Text id="_IDGenText10" text="Status"/>
+                    </Column>
+                    <Column id="_IDGenColumn8" width="10em" hAlign="Center">
+                        <Text id="_IDGenText11" text="Actions"/>
+                    </Column>
+                </columns>
+                
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem" type="Navigation" press="onBusinessPress">
+                        <cells>
+                            <ObjectIdentifier id="_IDGenObjectIdentifier" 
+                                title="{BusinessID}" 
+                                text="{DefaultCurrency}"/>
+                            <Text id="_IDGenText12" text="{Name}" wrapping="false"/>
+                            <Text id="_IDGenText13" text="{BrandCode}"/>
+                            <Text id="_IDGenText14" text="{BusinessType}"/>
+                            <Text id="_IDGenText15" text="{Segment}"/>
+                            <VBox id="_IDGenVBox3">
+                                <Text id="_IDGenText16" text="{HeadquartersCity}"/>
+                                <Text id="_IDGenText17" text="{HeadquartersCountry}" class="sapUiTinyMarginTop"/>
+                            </VBox>
+                            <ObjectNumber id="_IDGenObjectNumber" 
+                                number="{
+                                    path: 'EmployeeCount',
+                                    formatter: '.formatter.formatEmployeeCount'
+                                }"/>
+                            <ObjectStatus id="_IDGenObjectStatus" 
+                                text="{
+                                    path: 'IsActive',
+                                    formatter: '.formatter.formatActiveStatus'
+                                }" 
+                                state="{
+                                    path: 'IsActive',
+                                    formatter: '.formatter.formatActiveState'
+                                }"/>
+                            <HBox id="_IDGenHBox">
+                                <Button id="_IDGenButton2" 
+                                    icon="sap-icon://edit" 
+                                    type="Transparent" 
+                                    press="onEditBusiness" 
+                                    tooltip="Edit"/>
+                                <Button id="_IDGenButton3" 
+                                    icon="sap-icon://money-bills" 
+                                    type="Transparent" 
+                                    press="onNavigateToFinance" 
+                                    tooltip="View Finance"/>
+                                <Button id="_IDGenButton4" 
+                                    icon="sap-icon://factory" 
+                                    type="Transparent" 
+                                    press="onNavigateToWarehouse" 
+                                    tooltip="View Warehouses"/>
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        
+        <footer>
+            <OverflowToolbar id="_IDGenOverflowToolbar1">
+                <ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+                <Label id="_IDGenLabel1" text="Prestige Home Center © 2024"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,63 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    
+    <Dialog id="_IDGenDialog1"
+        title="Create New Business"
+        contentWidth="400px">
+        
+        <content>
+            <f:SimpleForm id="_IDGenSimpleForm" editable="true">
+                <f:content>
+                    
+                    <Label id="_IDGenLabel15" text="Business ID" required="true"/>
+                    <Input
+                        id="businessIDInput"
+                        placeholder="4-digit ID"
+                        maxLength="4"/>
+                    
+                    <Label id="_IDGenLabel16" text="Name" required="true"/>
+                    <Input
+                        id="nameInput"
+                        placeholder="Business Name"
+                        maxLength="40"/>
+                    
+                    <Label id="_IDGenLabel17" text="Business Type"/>
+                    <Input
+                        id="typeInput"
+                        placeholder="e.g. B2B, Retail"
+                        maxLength="20"/>
+                    
+                    <Label id="_IDGenLabel18" text="City"/>
+                    <Input
+                        id="cityInput"
+                        placeholder="City"
+                        maxLength="40"/>
+                    
+                    <Label id="_IDGenLabel19" text="Country"/>
+                    <Input
+                        id="countryInput"
+                        placeholder="Country Code"
+                        maxLength="3"/>
+                    
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        
+        <beginButton>
+            <Button id="_IDGenButton16"
+                text="Submit"
+                type="Emphasized"
+                press="onSubmitDialog"/>
+        </beginButton>
+        
+        <endButton>
+            <Button id="_IDGenButton17"
+                text="Cancel"
+                press="onCancelDialog"/>
+        </endButton>
+        
+    </Dialog>
+    
+</core:FragmentDefinition>

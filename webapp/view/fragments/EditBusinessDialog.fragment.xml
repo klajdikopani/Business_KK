@@ -1,0 +1,104 @@
+<core:FragmentDefinition 
+    xmlns="sap.m" 
+    xmlns:core="sap.ui.core" 
+    xmlns:f="sap.ui.layout.form">
+    
+    <Dialog 
+        id="editDialog" 
+        title="Edit Business"
+        contentWidth="500px">
+
+        <content>
+            <f:SimpleForm
+                id="editForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12">
+
+                <f:content>
+                    <core:Title id="_IDGenTitle8" text="Basic Information"/>
+                    
+                    <Label id="_IDGenLabel20" text="Business ID"/>
+                    <Text id="_IDGenText48" text="{BusinessID}"/>
+                    
+                    <Label id="_IDGenLabel21" text="Name" required="true"/>
+                    <Input 
+                        id="editInputName" 
+                        value="{Name}"
+                        maxLength="40"/>
+
+                    <Label id="_IDGenLabel22" text="Brand Code"/>
+                    <Input 
+                        id="editInputBrandCode" 
+                        value="{BrandCode}"
+                        maxLength="10"/>
+
+                    <Label id="_IDGenLabel23" text="Business Type"/>
+                    <Select 
+                        id="editSelectBusinessType" 
+                        selectedKey="{BusinessType}">
+                        <items>
+                            <core:Item id="_IDGenItem3" key="" text="Select type..."/>
+                            <core:Item id="_IDGenItem4" key="B2B" text="B2B"/>
+                            <core:Item id="_IDGenItem5" key="B2C" text="B2C"/>
+                            <core:Item id="_IDGenItem6" key="Retail" text="Retail"/>
+                            <core:Item id="_IDGenItem7" key="Wholesale" text="Wholesale"/>
+                            <core:Item id="_IDGenItem8" key="Services" text="Services"/>
+                        </items>
+                    </Select>
+
+                    <Label id="_IDGenLabel24" text="Segment"/>
+                    <Select 
+                        id="editSelectSegment" 
+                        selectedKey="{Segment}">
+                        <items>
+                            <core:Item id="_IDGenItem9" key="" text="Select segment..."/>
+                            <core:Item id="_IDGenItem10" key="Enterprise" text="Enterprise"/>
+                            <core:Item id="_IDGenItem11" key="SMB" text="SMB"/>
+                            <core:Item id="_IDGenItem12" key="Startup" text="Startup"/>
+                            <core:Item id="_IDGenItem13" key="Corporate" text="Corporate"/>
+                        </items>
+                    </Select>
+                    
+                    <core:Title id="_IDGenTitle9" text="Location"/>
+                    
+                    <Label id="_IDGenLabel25" text="Headquarters City"/>
+                    <Input 
+                        id="editInputCity" 
+                        value="{HeadquartersCity}"
+                        maxLength="40"/>
+
+                    <Label id="_IDGenLabel26" text="Headquarters Country"/>
+                    <Input 
+                        id="editInputCountry" 
+                        value="{HeadquartersCountry}"
+                        maxLength="3"
+                        placeholder="3-letter code"/>
+                    
+                    <core:Title id="_IDGenTitle10" text="Other"/>
+                    
+                    <Label id="_IDGenLabel27" text="Active"/>
+                    <Switch 
+                        id="editSwitchActive" 
+                        state="{IsActive}"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button id="_IDGenButton18" 
+                text="Save" 
+                type="Emphasized" 
+                press="onSaveEdit"/>
+        </beginButton>
+        
+        <endButton>
+            <Button id="_IDGenButton19" 
+                text="Cancel" 
+                press="onCancelEdit"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

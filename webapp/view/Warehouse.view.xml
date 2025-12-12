@@ -1,0 +1,123 @@
+<mvc:View
+    controllerName="zbusiness2kk.controller.Warehouse"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    displayBlock="true">
+    
+    <Page
+        id="warehousePage"
+        title="Warehouse Management - {view>/businessName}"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+        class="sapUiResponsiveContentPadding">
+        
+        <headerContent>
+            <Button id="_IDGenButton5"
+                icon="sap-icon://home"
+                text="Back to Business"
+                press="onBackToBusiness"/>
+            <Button id="_IDGenButton11"
+                icon="sap-icon://map"
+                text="Show Map"
+                type="Emphasized"
+                press="onShowMap"/>
+            <Button id="_IDGenButton12"
+                icon="sap-icon://refresh"
+                press="onRefresh"/>
+        </headerContent>
+        
+        <content>
+            <!-- <Panel
+                id="mapPanel"
+                headerText="Warehouse Locations Map"
+                expandable="true"
+                expanded="{view>/mapExpanded}"
+                class="sapUiResponsiveMargin">
+                <html:div id="warehouseMap" style="width: 100%; height: 500px;"></html:div>
+            </Panel> -->
+            
+            <!-- Warehouse Table -->
+            <Table
+                id="warehouseTable"
+                inset="false"
+                items="{
+                    path: '/WarehouseKK'
+                }"
+                mode="SingleSelectMaster"
+                class="sapUiResponsiveMargin">
+                
+                <headerToolbar>
+                    <OverflowToolbar id="_IDGenOverflowToolbar3">
+                        <Title id="_IDGenTitle6" text="Warehouse Locations" level="H2"/>
+                        <ToolbarSpacer id="_IDGenToolbarSpacer4"/>
+                        <!-- <Button id="_IDGenButton13"
+                            icon="sap-icon://add"
+                            text="Add Warehouse"
+                            type="Emphasized"
+                            press="onAddWarehouse"/> -->
+                    </OverflowToolbar>
+                </headerToolbar>
+                
+                <columns>
+                    <Column id="_IDGenColumn16">
+                        <Text id="_IDGenText38" text="Warehouse"/>
+                    </Column>
+                    <Column id="_IDGenColumn17">
+                        <Text id="_IDGenText39" text="Type"/>
+                    </Column>
+                    <Column id="_IDGenColumn18">
+                        <Text id="_IDGenText40" text="Location"/>
+                    </Column>
+                    <Column id="_IDGenColumn19" hAlign="Right">
+                        <Text id="_IDGenText41" text="Capacity"/>
+                    </Column>
+                   
+                   
+                </columns>
+                
+                <items>
+                    <ColumnListItem id="_IDGenColumnListItem2" type="Navigation" press="onWarehousePress">
+                        <cells>
+                            <ObjectIdentifier id="_IDGenObjectIdentifier2"
+                                title="{WarehouseName}"
+                                text="{WarehouseId}"/>
+                            <Text id="_IDGenText45" text="{WarehouseType}"/>
+                            <VBox id="_IDGenVBox7">
+                                <Text id="_IDGenText46" text="{City}"/>
+                                <Text id="_IDGenText47" text="{Country}"/>
+                            </VBox>
+                            <ObjectNumber id="_IDGenObjectNumber4"
+                                number="{
+                                    path: 'CapacityM3',
+                                    formatter: '.formatter.formatCapacity'
+                                }"/>
+                            <ObjectStatus id="_IDGenObjectStatus4"
+                                text="{WarehouseStatus}"
+                                state="{
+                                    path: 'WarehouseStatus',
+                                    formatter: '.formatter.formatWarehouseStatus'
+                                }"/>
+                            <!-- <ProgressIndicator id="_IDGenProgressIndicator"
+                                percentValue="{UtilizationPercent}"
+                                displayValue="{UtilizationPercent}%"
+                                state="{= ${UtilizationPercent} > 80 ? 'Error' : ${UtilizationPercent} > 60 ? 'Warning' : 'Success' }"/> -->
+                            <!-- <HBox id="_IDGenHBox1">
+                                <Button id="_IDGenButton14"
+                                    icon="sap-icon://map"
+                                    type="Transparent"
+                                    press="onShowSingleWarehouse"
+                                    tooltip="Show on Map"/>
+                                <Button id="_IDGenButton15"
+                                    icon="sap-icon://edit"
+                                    type="Transparent"
+                                    tooltip="Edit"/>
+                            </HBox> -->
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
